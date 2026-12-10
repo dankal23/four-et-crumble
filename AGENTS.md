@@ -10,8 +10,11 @@ Site vitrine d'une boutique de cookies artisanaux, codé en **HTML, CSS et JavaS
 | --- | --- |
 | `index.html` | Structure et contenu de la page |
 | `styles.css` | Styles, palette, responsive, animations |
-| `script.js` | Produits, panier, formulaires, interactions |
-| `preview.png` | Capture d'écran du site |
+| `catalog.js` | Catalogue et prix partagés (source de vérité) |
+| `config.js` | Mode de paiement et endpoints SumUp |
+| `script.js` | Panier, tunnel de paiement, formulaires, interactions |
+| `api/` | Fonctions serverless SumUp (checkout, statut) |
+| `images/` | Photos produits et ambiance (`images/CREDITS.md`) |
 
 Pour lancer le site en local : ouvrir `index.html`, ou `python -m http.server 8000` puis <http://localhost:8000>.
 
@@ -25,21 +28,28 @@ de commande et de contact. Aucune trace de l'ancien nom (« Four & Crumble ») n
 
 ### 2. Vraies photos de cookies
 
-La carte ne doit pas reposer sur des illustrations SVG génériques : utiliser de **vraies photos
-de cookies** pour les produits et les visuels de marque.
+La carte ne doit pas reposer sur des illustrations SVG génériques : le site utilise de
+**vraies photographies de cookies**, rangées dans `images/` et référencées depuis
+`catalog.js`.
 
-- Photos libres de droits ou fournies par le client, stockées dans un dossier `images/`.
-- Formats optimisés (WebP ou JPEG compressé), dimensions adaptées, attribut `width`/`height`,
-  `loading="lazy"` et `alt` descriptif.
-- Chaque cookie de la carte a sa propre photo, cohérente en cadrage et en lumière.
+- Photos produits : `images/products/<id>.webp` (ou `.jpg`), une par cookie de la carte.
+- Visuels d'ambiance : `images/hero.jpg`, `images/story-1.jpg`, `images/story-2.jpg`.
+- Formats optimisés, dimensionnés, attributs `width`/`height`, `loading="lazy"` et `alt` descriptif.
+- Toute nouvelle photo doit être ajoutée à `images/CREDITS.md` (source + licence).
+- Avant une mise en production commerciale, remplacer les photos de démonstration par
+  les visuels officiels de la boutique.
 
 ### 3. Paiement avec SumUp
 
-Le tunnel de commande doit intégrer un **système de paiement SumUp** (SumUp Checkout / Payment
-Links API) au lieu de la validation simulée actuelle.
+Le tunnel de commande intègre **SumUp** via un checkout hébergé, au lieu d'une validation
+simulée (le mode démo n'existe que pour les aperçus sans backend).
 
-- Aucune clé secrète dans le front : le paiement passe par une petite fonction serveur ou un
-  SumUp Payment Link côté SumUp.
+- `api/sumup-checkout.js` crée le paiement, `api/sumup-status.js` vérifie son statut.
+- **Aucune clé secrète dans le front** : elles vivent dans `SUMUP_API_KEY` /
+  `SUMUP_MERCHANT_CODE` côté serveur. `config.js` ne contient que le mode et les endpoints.
+- Les prix viennent de `catalog.js` : le serveur **recalcule toujours** sous-total,
+  livraison et total avant de créer le paiement. Ne jamais faire confiance au client.
 - Ne jamais stocker ni transmettre de données de carte côté site.
-- Prix, total et montant envoyé à SumUp doivent toujours être recalculés/validés avant paiement.
-- Prévoir les états : paiement réussi, échoué, annulé, en attente.
+- Prévoir les états : paiement réussi, échoué, annulé, en attente, et le retour
+  `?payment=success&ref=...`.
+- Le repli démo doit rester explicite dans l'interface (« aucun paiement réel »).
