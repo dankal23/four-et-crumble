@@ -1,5 +1,6 @@
 /* =========================================================
-   Four & Crumble — logique du site
+   DANCOOKIES — logique du site
+   Catalogue : catalog.js · Paiement : SumUp (api/) + repli démo
    ========================================================= */
 
 (() => {
@@ -10,121 +11,41 @@
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => [...root.querySelectorAll(sel)];
 
-  /* ---------- Format ---------- */
+  /* ---------- Catalogue ---------- */
 
-  const euro = (n) => `${n.toFixed(2).replace(".", ",")} €`;
-
-  /* ---------- Illustration cookie (SVG) ---------- */
-
-  const COOKIE_PATH =
-    "M100 14 C123 12 146 26 160 45 C174 64 178 90 169 113 C160 137 140 156 115 166 C90 176 62 173 43 157 C24 141 14 114 20 88 C26 62 42 38 64 25 C75 19 88 15 100 14 Z";
-
-  const CHIPS = [
-    [70, 60, 10, 8, -20],
-    [128, 55, 8, 7, 25],
-    [96, 93, 11, 9, 10],
-    [58, 111, 8, 7, 0],
-    [143, 100, 10, 8, -15],
-    [112, 137, 9, 7, 30],
-    [77, 147, 7, 6, 0],
-    [150, 137, 7, 6, 20],
-    [48, 84, 6, 5, 15],
-    [122, 73, 6, 5, 0],
-    [92, 30, 5, 4, 0],
-    [160, 72, 5, 4, -10],
-  ];
-
-  let uid = 0;
-
-  function cookieSVG(colors, label = "Cookie") {
-    const [light, dark, chip] = colors;
-    const id = `ck${++uid}`;
-    const chips = CHIPS.map(
-      ([cx, cy, rx, ry, rot]) =>
-        `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="${chip}" stroke="rgba(40,22,12,.18)" stroke-width="1" transform="rotate(${rot} ${cx} ${cy})"/>`
-    ).join("");
-
-    return `<svg viewBox="0 0 200 200" role="img" aria-label="${label}">
-      <defs>
-        <radialGradient id="g${id}" cx="34%" cy="27%" r="80%">
-          <stop offset="0" stop-color="${light}"/>
-          <stop offset="1" stop-color="${dark}"/>
-        </radialGradient>
-        <radialGradient id="s${id}" cx="30%" cy="22%" r="62%">
-          <stop offset="0" stop-color="#fff" stop-opacity=".32"/>
-          <stop offset=".6" stop-color="#fff" stop-opacity="0"/>
-        </radialGradient>
-      </defs>
-      <path d="${COOKIE_PATH}" fill="url(#g${id})"/>
-      <path d="${COOKIE_PATH}" fill="url(#s${id})"/>
-      <path d="${COOKIE_PATH}" fill="none" stroke="rgba(70,40,22,.16)" stroke-width="6"
-            transform="translate(100 100) scale(.9) translate(-100 -100)"/>
-      ${chips}
-    </svg>`;
+  const CATALOG = window.DANCOOKIES_CATALOG;
+  if (!CATALOG) {
+    console.error("DANCOOKIES : catalog.js est introuvable.");
+    return;
   }
 
-  /* ---------- Produits ---------- */
-
-  const PRODUCTS = [
-    {
-      id: "choco-noisette",
-      name: "Choco-noisette",
-      price: 2.6,
-      tag: "Best-seller",
-      desc: "Gros chunks de chocolat au lait, noisettes torréfiées et une pincée de fleur de sel de Guérande.",
-      colors: ["#E3B472", "#C0813F", "#5A3520"],
-      tint: "#F8EAD6",
-    },
-    {
-      id: "triple-chocolat",
-      name: "Triple chocolat",
-      price: 2.8,
-      tag: "Coup de cœur",
-      desc: "Noir 70 %, lait et chocolat blanc : un trio intense et fondant pour les vrais mordus.",
-      colors: ["#8A5C38", "#5A3A22", "#2E1A0E"],
-      tint: "#EFE2DA",
-    },
-    {
-      id: "avoine-raisins",
-      name: "Avoine & raisins",
-      price: 2.5,
-      tag: "",
-      desc: "Flocons d’avoine complets, raisins moelleux et une pointe de cannelle. La recette rustique.",
-      colors: ["#E7C88E", "#C9A063", "#6E4226"],
-      tint: "#F3EBD8",
-    },
-    {
-      id: "citron-meringue",
-      name: "Citron meringué",
-      price: 2.9,
-      tag: "De saison",
-      desc: "Cœur de citron jaune acidulé, éclats de meringue et pépites de chocolat blanc.",
-      colors: ["#F4E0AC", "#E4C97E", "#FFF7E8"],
-      tint: "#FBF3D9",
-    },
-    {
-      id: "cacahuete",
-      name: "Beurre de cacahuète",
-      price: 2.7,
-      tag: "",
-      desc: "Cœur coulant de beurre de cacahuète, éclats de cacahuètes torréfiées et sel marin.",
-      colors: ["#E2B575", "#C58F4C", "#8A5A2B"],
-      tint: "#F9E9D2",
-    },
-    {
-      id: "matcha",
-      name: "Matcha & chocolat blanc",
-      price: 3.0,
-      tag: "Édition limitée",
-      desc: "Matcha cérémonial, pépites de chocolat blanc et amandes effilées. Dépaysant à souhait.",
-      colors: ["#BCCE93", "#93A867", "#FFF7E8"],
-      tint: "#EAF0DD",
-    },
-  ];
-
+  const { SHOP, PRODUCTS } = CATALOG;
   const byId = (id) => PRODUCTS.find((p) => p.id === id);
 
+  /* ---------- Format ---------- */
+
+  const euro = (cents) =>
+    `${(cents / 100).toFixed(2).replace(".", ",")} €`;
+
+  const escapeHTML = (value) =>
+    String(value).replace(/[&<>"']/g, (c) => ({
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#39;",
+    }[c]));
+
+  /* ---------- Configuration paiement ---------- */
+
+  const SUMUP = (window.DANCOOKIES_CONFIG && window.DANCOOKIES_CONFIG.sumup) || {};
+  const PAYMENT_MODE = SUMUP.mode || "auto";
+  const CART_KEY = "dancookies-cart";
+  const PENDING_KEY = "dancookies-pending-order";
+
   /* ---------- Mise en page de la carte ---------- */
+
+  const PRODUCT_TINTS = ["#FFD8C9", "#FFE9A8", "#CFEBFF", "#FFD6E3", "#DCF2C9", "#FFE1B8"];
 
   const grid = $("#productGrid");
 
@@ -132,16 +53,17 @@
     grid.insertAdjacentHTML(
       "beforeend",
       PRODUCTS.map(
-        (p) => `
+        (p, i) => `
         <article class="product reveal">
-          <div class="product-visual" style="--tint: ${p.tint}">
+          <div class="product-visual" style="--tint: ${PRODUCT_TINTS[i % PRODUCT_TINTS.length]}">
             ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
-            ${cookieSVG(p.colors, `Cookie ${p.name}`)}
+            <img src="${p.image}" alt="${p.alt}" width="1024" height="683"
+                 loading="${i < 3 ? "eager" : "lazy"}" decoding="async" />
           </div>
           <div class="product-body">
             <div class="product-head">
               <h3>${p.name}</h3>
-              <span class="product-price">${euro(p.price)}</span>
+              <span class="product-price">${euro(p.priceCents)}</span>
             </div>
             <p class="product-desc">${p.desc}</p>
             <button class="add-btn" type="button" data-add="${p.id}">
@@ -160,26 +82,16 @@
     });
   }
 
-  /* ---------- Illustrations du hero et de l'histoire ---------- */
-
-  const heroCookie = $("#heroCookie");
-  if (heroCookie) heroCookie.innerHTML = cookieSVG(PRODUCTS[0].colors, "Cookie choco-noisette");
-
-  [["#storyCookieA", 1], ["#storyCookieB", 3], ["#storyCookieC", 2]].forEach(([sel, i]) => {
-    const el = $(sel);
-    if (el) el.innerHTML = cookieSVG(PRODUCTS[i].colors, `Cookie ${PRODUCTS[i].name}`);
-  });
-
   /* ---------- Panier ---------- */
-
-  const STORE_KEY = "four-crumble-cart";
 
   let cart = {};
   try {
-    const raw = JSON.parse(localStorage.getItem(STORE_KEY) || "{}");
+    const raw = JSON.parse(localStorage.getItem(CART_KEY) || "{}");
     Object.entries(raw || {}).forEach(([id, qty]) => {
       const n = Number(qty);
-      if (byId(id) && Number.isFinite(n) && n > 0) cart[id] = Math.min(99, Math.floor(n));
+      if (byId(id) && Number.isFinite(n) && n > 0) {
+        cart[id] = Math.min(SHOP.maxQtyPerItem, Math.floor(n));
+      }
     });
   } catch {
     cart = {};
@@ -187,7 +99,7 @@
 
   const saveCart = () => {
     try {
-      localStorage.setItem(STORE_KEY, JSON.stringify(cart));
+      localStorage.setItem(CART_KEY, JSON.stringify(cart));
     } catch {
       /* stockage indisponible : le panier reste en mémoire */
     }
@@ -200,27 +112,46 @@
   const shipping = $("#shipping");
   const shippingText = $("#shippingText");
   const shippingBar = $("#shippingBar");
+  const cartSubtotalEl = $("#cartSubtotal");
+  const cartShippingEl = $("#cartShipping");
   const cartTotal = $("#cartTotal");
   const cartCount = $("#cartCount");
   const cartSub = $("#cartSub");
   const cartSuccess = $("#cartSuccess");
-  const orderRef = $("#orderRef");
-  const FREE_SHIPPING = 25;
+  const successTitle = $("#successTitle");
+  const successText = $("#successText");
+  const successDemo = $("#successDemo");
+  const checkoutBtn = $("#checkoutBtn");
+  const checkoutLabel = $("#checkoutLabel");
+  const checkoutError = $("#checkoutError");
+  const checkoutName = $("#checkoutName");
+  const checkoutEmail = $("#checkoutEmail");
 
   const entries = () =>
     Object.entries(cart)
       .map(([id, qty]) => ({ p: byId(id), qty }))
       .filter((e) => e.p && e.qty > 0);
 
-  const cartCountValue = () => entries().reduce((s, e) => s + e.qty, 0);
-  const cartTotalValue = () => entries().reduce((s, e) => s + e.p.price * e.qty, 0);
+  const subtotalCents = () =>
+    entries().reduce((s, e) => s + e.p.priceCents * e.qty, 0);
 
-  const emptySVG = cookieSVG(["#E3B472", "#C0813F", "#5A3520"], "Cookie");
+  const shippingCents = () => {
+    const sub = subtotalCents();
+    if (!sub) return 0;
+    return sub >= SHOP.freeShippingThresholdCents ? 0 : SHOP.shippingFeeCents;
+  };
+
+  const totalCents = () => subtotalCents() + shippingCents();
+  const cartCountValue = () => entries().reduce((s, e) => s + e.qty, 0);
+
+  const FREE_SHIPPING = SHOP.freeShippingThresholdCents;
 
   function renderCart() {
     const list = entries();
     const count = cartCountValue();
-    const total = cartTotalValue();
+    const subtotal = subtotalCents();
+    const shippingFee = shippingCents();
+    const total = subtotal + shippingFee;
 
     if (cartCount) {
       cartCount.textContent = count;
@@ -228,12 +159,23 @@
     }
 
     if (cartSub) cartSub.textContent = `${count} article${count > 1 ? "s" : ""}`;
+    if (cartSubtotalEl) cartSubtotalEl.textContent = euro(subtotal);
+    if (cartShippingEl) {
+      cartShippingEl.textContent = !subtotal
+        ? "—"
+        : shippingFee
+        ? euro(shippingFee)
+        : "Offerte";
+    }
     if (cartTotal) cartTotal.textContent = euro(total);
+    if (checkoutLabel && total) {
+      checkoutLabel.textContent = `Payer ${euro(total)} avec SumUp`;
+    }
 
     if (!list.length) {
       cartItems.innerHTML = `
         <div class="cart-empty">
-          ${emptySVG}
+          <img src="images/hero.jpg" alt="" width="96" height="96" loading="lazy" />
           <strong>Votre panier est vide</strong>
           <p>Ça sent bon le beurre chaud… Ajoutez quelques cookies pour commencer.</p>
           <button class="btn btn--ghost" type="button" data-empty-cta>Voir la carte</button>
@@ -250,12 +192,12 @@
       .map(
         ({ p, qty }) => `
         <div class="cart-item" data-id="${p.id}">
-          <div class="cart-thumb" style="--tint: ${p.tint}">
-            ${cookieSVG(p.colors, p.name)}
+          <div class="cart-thumb">
+            <img src="${p.image}" alt="${p.alt}" width="64" height="64" loading="lazy" />
           </div>
           <div class="cart-info">
             <strong>${p.name}</strong>
-            <span>${euro(p.price)} · l’unité</span>
+            <span>${euro(p.priceCents)} · l’unité</span>
             <div class="qty">
               <button type="button" data-dec="${p.id}" aria-label="Retirer un ${p.name}">−</button>
               <span aria-live="polite">${qty}</span>
@@ -268,7 +210,7 @@
                 <path d="M4 7h16M9 7V5h6v2M6.5 7l1 13h9l1-13M10 11v5M14 11v5"/>
               </svg>
             </button>
-            <span class="cart-price">${euro(p.price * qty)}</span>
+            <span class="cart-price">${euro(p.priceCents * qty)}</span>
           </div>
         </div>`
       )
@@ -276,8 +218,8 @@
 
     /* Livraison offerte */
     if (shipping && shippingText && shippingBar) {
-      const missing = Math.max(0, FREE_SHIPPING - total);
-      const progress = Math.min(100, (total / FREE_SHIPPING) * 100);
+      const missing = Math.max(0, FREE_SHIPPING - subtotal);
+      const progress = Math.min(100, (subtotal / FREE_SHIPPING) * 100);
       shippingBar.style.width = `${progress}%`;
       shipping.classList.toggle("done", missing === 0);
       shippingText.textContent =
@@ -345,7 +287,7 @@
     toastEl.textContent = message;
     toastEl.classList.add("show");
     window.clearTimeout(toastTimer);
-    toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 3200);
+    toastTimer = window.setTimeout(() => toastEl.classList.remove("show"), 3600);
   }
 
   /* ---------- Actions panier ---------- */
@@ -361,7 +303,7 @@
   function addToCart(id, { open = true } = {}) {
     const p = byId(id);
     if (!p) return;
-    cart[id] = Math.min(99, (cart[id] || 0) + 1);
+    cart[id] = Math.min(SHOP.maxQtyPerItem, (cart[id] || 0) + 1);
     saveCart();
     renderCart();
     bump();
@@ -377,8 +319,6 @@
     saveCart();
     renderCart();
   }
-
-  const incSVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>`;
 
   document.addEventListener("click", (e) => {
     const add = e.target.closest("[data-add]");
@@ -415,25 +355,258 @@
     }
   });
 
-  /* ---------- Commande ---------- */
+  /* ---------- Paiement SumUp ---------- */
 
-  $("#checkoutBtn")?.addEventListener("click", () => {
-    if (!cartTotalValue()) return;
-    const ref = `FC-${Math.floor(1000 + Math.random() * 9000)}`;
-    if (orderRef) orderRef.textContent = ref;
-    cart = {};
-    saveCart();
-    renderCart();
-    if (cartCount) cartCount.textContent = "0";
-    if (cartCount) cartCount.style.display = "none";
+  function newReference(prefix) {
+    const stamp = Date.now().toString(36).toUpperCase().slice(-5);
+    return `${prefix}-${stamp}${Math.floor(10 + Math.random() * 90)}`;
+  }
+
+  function showCheckoutError(message) {
+    if (!checkoutError) return;
+    checkoutError.textContent = message;
+    checkoutError.hidden = false;
+  }
+
+  function clearCheckoutError() {
+    if (!checkoutError) return;
+    checkoutError.hidden = true;
+    checkoutError.textContent = "";
+  }
+
+  function setCheckoutLoading(loading) {
+    if (!checkoutBtn) return;
+    checkoutBtn.disabled = loading;
+    checkoutBtn.classList.toggle("is-loading", loading);
+    checkoutBtn.setAttribute("aria-busy", String(loading));
+  }
+
+  function showSuccess({ reference, demo, title, text }) {
+    if (!cartSuccess) return;
+    if (successTitle && title) successTitle.textContent = title;
+    if (successText && text) {
+      successText.innerHTML = text.replace("{ref}", `<strong>${escapeHTML(reference)}</strong>`);
+    }
+    if (successDemo) successDemo.hidden = !demo;
 
     if (cartItems) cartItems.hidden = true;
     if (shipping) shipping.hidden = true;
     if (cartFoot) cartFoot.hidden = true;
     if (cartSub) cartSub.textContent = "Commande confirmée";
-    if (cartSuccess) cartSuccess.hidden = false;
+    cartSuccess.hidden = false;
     $("#continueShopping")?.focus({ preventScroll: true });
+  }
+
+  function emptyCart() {
+    cart = {};
+    saveCart();
+    renderCart();
+    if (cartCount) {
+      cartCount.textContent = "0";
+      cartCount.style.display = "none";
+    }
+  }
+
+  function validateCheckoutFields() {
+    const name = (checkoutName?.value || "").trim();
+    const email = (checkoutEmail?.value || "").trim();
+
+    [checkoutName, checkoutEmail].forEach((f) => f?.classList.remove("invalid"));
+
+    if (name.length < 2) {
+      checkoutName?.classList.add("invalid");
+      showCheckoutError("Indiquez votre nom pour la commande.");
+      checkoutName?.focus();
+      return null;
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+      checkoutEmail?.classList.add("invalid");
+      showCheckoutError("Entrez une adresse e-mail valide.");
+      checkoutEmail?.focus();
+      return null;
+    }
+
+    return { name, email };
+  }
+
+  function simulatePayment(customer) {
+    const reference = newReference("DK-DEMO");
+    const total = euro(totalCents());
+    emptyCart();
+    showSuccess({
+      reference,
+      demo: true,
+      title: "Commande enregistrée (démo)",
+      text: `Merci ${escapeHTML(customer.name.split(" ")[0])} ! Votre commande {ref} d’un montant de ${total} est simulée : aucun débit n’a été effectué.`,
+    });
+  }
+
+  async function startCheckout() {
+    if (!totalCents()) return;
+    clearCheckoutError();
+
+    const customer = validateCheckoutFields();
+    if (!customer) return;
+
+    const payload = {
+      items: entries().map(({ p, qty }) => ({ id: p.id, qty })),
+      customer,
+    };
+
+    if (PAYMENT_MODE === "demo") {
+      simulatePayment(customer);
+      return;
+    }
+
+    setCheckoutLoading(true);
+    try {
+      const res = await fetch(SUMUP.checkoutEndpoint, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+
+      if (!res.ok) {
+        const data = await res.json().catch(() => null);
+        const unavailable = [404, 405, 501, 503].includes(res.status);
+        if (PAYMENT_MODE === "auto" && unavailable) {
+          simulatePayment(customer);
+          return;
+        }
+        throw new Error(
+          (data && data.error) ||
+            "Le paiement SumUp n’est pas disponible pour le moment. Réessayez dans un instant."
+        );
+      }
+
+      const data = await res.json();
+      if (!data.checkoutUrl) {
+        throw new Error("Réponse SumUp incomplète : aucun lien de paiement reçu.");
+      }
+
+      try {
+        localStorage.setItem(
+          PENDING_KEY,
+          JSON.stringify({
+            reference: data.reference,
+            checkoutId: data.checkoutId,
+            totalCents: totalCents(),
+            at: Date.now(),
+          })
+        );
+      } catch {
+        /* sans stockage, le retour de paiement reste affichable via l'URL */
+      }
+
+      /* Le panier est conservé jusqu'au retour : si le client annule son
+         paiement sur la page SumUp, il retrouve ses cookies. */
+      window.location.assign(data.checkoutUrl);
+    } catch (err) {
+      if (PAYMENT_MODE === "auto" && err instanceof TypeError) {
+        /* API injoignable (fichier local, aperçu statique) → démo */
+        simulatePayment(customer);
+        return;
+      }
+      showCheckoutError(err.message || "Paiement impossible. Réessayez.");
+    } finally {
+      setCheckoutLoading(false);
+    }
+  }
+
+  checkoutBtn?.addEventListener("click", startCheckout);
+
+  [checkoutName, checkoutEmail].forEach((f) => {
+    f?.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") {
+        e.preventDefault();
+        startCheckout();
+      }
+    });
   });
+
+  [checkoutName, checkoutEmail].forEach((f) => {
+    f?.addEventListener("input", () => {
+      f.classList.remove("invalid");
+      clearCheckoutError();
+    });
+  });
+
+  /* ---------- Retour de paiement SumUp ---------- */
+
+  async function verifyPaymentStatus(checkoutId, reference) {
+    if (!SUMUP.statusEndpoint) return;
+    if (!checkoutId && !reference) return;
+
+    try {
+      const query = checkoutId
+        ? `checkout_id=${encodeURIComponent(checkoutId)}`
+        : `ref=${encodeURIComponent(reference)}`;
+      const url = `${SUMUP.statusEndpoint}?${query}`;
+      const res = await fetch(url, { headers: { Accept: "application/json" } });
+      if (!res.ok) return;
+      const data = await res.json();
+
+      if (data.status === "PAID") {
+        showSuccess({
+          reference,
+          demo: false,
+          title: "Paiement confirmé !",
+          text: `Merci ! Votre commande {ref} est payée et part au four. Un e-mail de confirmation vous attend.`,
+        });
+      } else if (data.status === "FAILED" || data.status === "EXPIRED") {
+        toast("Le paiement n’a pas abouti. Vous n’avez pas été débité.");
+      }
+    } catch {
+      /* la vérification est un bonus : le retour SumUp reste affiché */
+    }
+  }
+
+  function handlePaymentReturn() {
+    const params = new URLSearchParams(window.location.search);
+    const payment = params.get("payment");
+    if (!payment) return;
+
+    let pending = null;
+    try {
+      pending = JSON.parse(localStorage.getItem(PENDING_KEY) || "null");
+    } catch {
+      pending = null;
+    }
+
+    const reference =
+      params.get("ref") || (pending && pending.reference) || newReference("DK");
+    const checkoutId =
+      params.get("checkout_id") || (pending && pending.checkoutId) || "";
+
+    window.history.replaceState({}, "", window.location.pathname + window.location.hash);
+
+    try {
+      localStorage.removeItem(PENDING_KEY);
+    } catch {
+      /* rien à nettoyer */
+    }
+
+    if (payment === "success") {
+      emptyCart();
+      openCart();
+      showSuccess({
+        reference,
+        demo: false,
+        title: "Paiement reçu, merci !",
+        text: `Votre commande {ref} est en préparation. Le statut définitif est confirmé avec SumUp dans quelques secondes.`,
+      });
+      verifyPaymentStatus(checkoutId, reference);
+      return;
+    }
+
+    if (payment === "cancelled") {
+      toast("Paiement annulé. Votre panier est conservé.");
+    } else {
+      toast("Le paiement n’a pas abouti. Votre panier est conservé.");
+    }
+    openCart();
+  }
 
   /* ---------- Formulaire de commande ---------- */
 
@@ -545,4 +718,5 @@
   }
 
   renderCart();
+  handlePaymentReturn();
 })();
