@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Four &amp; Crumble — Cookies artisanaux à Paris</title>
+  <meta name="description" content="Cookies artisanaux pétris à la main, cuits chaque matin à Paris. Chocolat Valrhona, beurre AOP, pâte reposée 24 h. Livraison en 24 h." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='46' fill='%23D9A15B'/%3E%3Ccircle cx='34' cy='36' r='6' fill='%235A3520'/%3E%3Ccircle cx='64' cy='30' r='5' fill='%235A3520'/%3E%3Ccircle cx='52' cy='56' r='7' fill='%235A3520'/%3E%3Ccircle cx='72' cy='66' r='5' fill='%235A3520'/%3E%3Ccircle cx='36' cy='70' r='5' fill='%235A3520'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,700;1,9..144,600&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body id="top">
+
+  <!-- ============ HEADER ============ -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#top" class="logo" aria-label="Four et Crumble, retour en haut">
+        <span class="logo-mark" aria-hidden="true">
+          <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#D9A15B"/><circle cx="34" cy="36" r="6" fill="#5A3520"/><circle cx="64" cy="30" r="5" fill="#5A3520"/><circle cx="52" cy="56" r="7" fill="#5A3520"/><circle cx="72" cy="66" r="5" fill="#5A3520"/><circle cx="36" cy="70" r="5" fill="#5A3520"/></svg>
+        </span>
+        <span class="logo-text">Four&nbsp;&amp;&nbsp;Crumble</span>
+      </a>
+
+      <nav class="nav" id="nav" aria-label="Navigation principale">
+        <a href="#carte">La carte</a>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#avis">Avis</a>
+        <a href="#commander">Commander</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="cart-btn" id="cartBtn" aria-label="Ouvrir le panier" aria-haspopup="dialog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 8h12l-1.2 11.2a2 2 0 0 1-2 1.8H9.2a2 2 0 0 1-2-1.8L6 8Z"/>
+            <path d="M9 8V6a3 3 0 0 1 6 0v2"/>
+          </svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+        <button class="burger" id="burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="hero-blob hero-blob--1" aria-hidden="true"></div>
+      <div class="hero-blob hero-blob--2" aria-hidden="true"></div>
+
+      <div class="container hero-grid">
+        <div class="hero-copy reveal">
+          <p class="eyebrow"><span class="dot"></span> Boulangerie artisanale · Paris 11<sup>e</sup></p>
+          <h1>Le cookie parfait,<br /><em>croustillant</em> dehors,<br />fondant dedans.</h1>
+          <p class="lead">
+            Pétris à la main chaque matin, cuits à la commande et garnis de chocolat
+            Valrhona. Une seule règle : jamais de conservateurs, toujours du beurre.
+          </p>
+
+          <div class="hero-cta">
+            <a href="#carte" class="btn btn--primary">
+              Découvrir la carte
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </a>
+            <a href="#commander" class="btn btn--ghost">Commander une boîte</a>
+          </div>
+
+          <ul class="hero-stats">
+            <li><strong>12</strong><span>recettes maison</span></li>
+            <li><strong>4,9/5</strong><span>320 avis clients</span></li>
+            <li><strong>24 h</strong><span>livraison à Paris</span></li>
+          </ul>
+        </div>
+
+        <div class="hero-visual reveal">
+          <div class="hero-glow" aria-hidden="true"></div>
+          <div class="hero-cookie" id="heroCookie" aria-hidden="true"></div>
+
+          <div class="float-card float-card--quality">
+            <span class="float-ico" aria-hidden="true">🧈</span>
+            <div><strong>100 % beurre AOP</strong><span>Pâte reposée 24 h</span></div>
+          </div>
+
+          <div class="float-card float-card--rating">
+            <div class="stars" aria-hidden="true">★★★★★</div>
+            <div><strong>4,9/5</strong><span>320 gourmands conquis</span></div>
+          </div>
+
+          <div class="float-card float-card--fresh">
+            <span class="float-ico" aria-hidden="true">🔥</span>
+            <div><strong>Cuit ce matin</strong><span>Four à 6 h 30</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ BANDEAU DÉFILANT ============ -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Chocolat Valrhona</span><i>✦</i>
+        <span>100 % beurre AOP</span><i>✦</i>
+        <span>Pâte reposée 24 h</span><i>✦</i>
+        <span>Cuisson du jour</span><i>✦</i>
+        <span>Zéro conservateur</span><i>✦</i>
+        <span>Fait main à Paris</span><i>✦</i>
+        <span>Chocolat Valrhona</span><i>✦</i>
+        <span>100 % beurre AOP</span><i>✦</i>
+        <span>Pâte reposée 24 h</span><i>✦</i>
+        <span>Cuisson du jour</span><i>✦</i>
+        <span>Zéro conservateur</span><i>✦</i>
+        <span>Fait main à Paris</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ============ CARTE ============ -->
+    <section class="section" id="carte">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <p class="eyebrow"><span class="dot"></span> La carte</p>
+            <h2>Nos cookies du moment</h2>
+          </div>
+          <p class="section-note">
+            Prix à l’unité · La boîte de 6 est offerte à <strong>−15 %</strong> et la livraison
+            est gratuite dès 25 €.
+          </p>
+        </div>
+
+        <div class="product-grid" id="productGrid">
+          <noscript>
+            <p class="noscript">Activez JavaScript pour afficher la carte et commander en ligne.</p>
+          </noscript>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HISTOIRE ============ -->
+    <section class="section section--story" id="histoire">
+      <div class="container story-grid">
+        <div class="story-art reveal" aria-hidden="true">
+          <div class="story-panel">
+            <div class="story-cookie story-cookie--a" id="storyCookieA"></div>
+            <div class="story-cookie story-cookie--b" id="storyCookieB"></div>
+            <div class="story-cookie story-cookie--c" id="storyCookieC"></div>
+            <div class="story-stamp">
+              <span>Depuis</span>
+              <strong>2016</strong>
+              <span>Paris 11<sup>e</sup></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="story-copy reveal">
+          <p class="eyebrow"><span class="dot"></span> Notre histoire</p>
+          <h2>Une recette de famille,<br />un four qui ne s’arrête jamais.</h2>
+          <p>
+            Tout a commencé dans la cuisine de Mamie Jeanne, avec un carnet taché de beurre
+            et une seule phrase : « un bon cookie, ça se sent avant même de croquer dedans ».
+            Aujourd’hui, nous pétrissons toujours à la main, par petits lots, dans notre
+            atelier du 11<sup>e</sup>.
+          </p>
+          <p>
+            Chaque pâte repose <strong>24 heures au frais</strong> : c’est ce qui donne ce
+            cœur moelleux et ces bords dorés. Puis on enfourne à la commande, pour que vous
+            receviez des cookies encore tièdes.
+          </p>
+
+          <ul class="feature-list">
+            <li>
+              <span class="feature-ico">🌾</span>
+              <div><strong>Farines locales</strong><span>Moulues à 40 km de Paris.</span></div>
+            </li>
+            <li>
+              <span class="feature-ico">🍫</span>
+              <div><strong>Chocolat Valrhona</strong><span>Pépites coupées à la main.</span></div>
+            </li>
+            <li>
+              <span class="feature-ico">♻️</span>
+              <div><strong>Boîtes recyclables</strong><span>Zéro plastique, promis.</span></div>
+            </li>
+          </ul>
+
+          <p class="signature">— Jeanne &amp; Théo, fondateurs</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ AVIS ============ -->
+    <section class="section section--reviews" id="avis">
+      <div class="container">
+        <div class="section-head section-head--center reveal">
+          <p class="eyebrow"><span class="dot"></span> Ils ont croqué</p>
+          <h2>320 gourmands, 320 sourires</h2>
+          <p class="section-note">Une moyenne de 4,9/5 sur les 12 derniers mois.</p>
+        </div>
+
+        <div class="review-grid">
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Le triple chocolat est dangereusement bon. J’ai commandé une boîte de 6, elle a tenu une soirée. »</blockquote>
+            <figcaption><span class="avatar" style="--a:#C1743A">CM</span><div><strong>Claire M.</strong><span>Paris 11e</span></div></figcaption>
+          </figure>
+
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« Livraison en 24 h, cookies encore tièdes. Le citron meringué est une tuerie, léger et acidulé. »</blockquote>
+            <figcaption><span class="avatar" style="--a:#6F7F4F">AD</span><div><strong>Antoine D.</strong><span>Montreuil</span></div></figcaption>
+          </figure>
+
+          <figure class="review reveal">
+            <div class="stars" aria-label="5 étoiles sur 5">★★★★★</div>
+            <blockquote>« On a commandé un plateau de 24 pour le bureau. Tout le monde en parle encore une semaine après. »</blockquote>
+            <figcaption><span class="avatar" style="--a:#8A5A9E">SL</span><div><strong>Sofia L.</strong><span>Boulogne</span></div></figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ COMMANDER ============ -->
+    <section class="section" id="commander">
+      <div class="container order-grid">
+        <div class="order-info reveal">
+          <p class="eyebrow"><span class="dot"></span> Commander</p>
+          <h2>Une envie de cookies ?<br />On s’occupe du reste.</h2>
+          <p class="lead">
+            Remplissez le formulaire et nous vous répondons dans l’heure. Pour les
+            commandes de dernière minute, un petit coup de fil est plus rapide.
+          </p>
+
+          <ul class="info-list">
+            <li>
+              <span class="info-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-5.2 7-11a7 7 0 1 0-14 0c0 5.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg>
+              </span>
+              <div><strong>Atelier</strong><span>24 rue de la Roquette, 75011 Paris</span></div>
+            </li>
+            <li>
+              <span class="info-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+              </span>
+              <div><strong>Horaires</strong><span>Mar – Sam · 9 h – 19 h</span></div>
+            </li>
+            <li>
+              <span class="info-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l1.5 4.5L7.2 10a11 11 0 0 0 6.8 6.8l1.5-2.3L20 16v3a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4Z"/></svg>
+              </span>
+              <div><strong>Téléphone</strong><span><a href="tel:+33145678910">01 45 67 89 10</a></span></div>
+            </li>
+            <li>
+              <span class="info-ico" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m4 7 8 6 8-6"/></svg>
+              </span>
+              <div><strong>E-mail</strong><span><a href="mailto:bonjour@fourandcrumble.fr">bonjour@fourandcrumble.fr</a></span></div>
+            </li>
+          </ul>
+        </div>
+
+        <form class="order-form reveal" id="orderForm" novalidate>
+          <h3>Votre demande</h3>
+          <p class="form-sub">Réponse sous 1 h ouvrée. Aucun paiement en ligne pour l’instant.</p>
+
+          <div class="form-row">
+            <div class="field">
+              <label for="name">Prénom</label>
+              <input type="text" id="name" name="name" placeholder="Camille" required autocomplete="given-name" />
+            </div>
+            <div class="field">
+              <label for="email">E-mail</label>
+              <input type="email" id="email" name="email" placeholder="camille@exemple.fr" required autocomplete="email" />
+            </div>
+          </div>
+
+          <div class="field">
+            <label for="formule">Votre formule</label>
+            <select id="formule" name="formule" required>
+              <option value="" disabled selected>Choisissez une formule…</option>
+              <option>Boîte découverte — 6 cookies</option>
+              <option>Boîte gourmande — 12 cookies</option>
+              <option>Plateau événement — 24 cookies</option>
+              <option>Commande sur mesure</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="message">Votre message <span class="optional">(facultatif)</span></label>
+            <textarea id="message" name="message" rows="4" placeholder="Dites-nous tout : parfums préférés, date de livraison, allergies…"></textarea>
+          </div>
+
+          <label class="check">
+            <input type="checkbox" id="consent" required />
+            <span>J’accepte d’être recontacté(e) au sujet de ma commande.</span>
+          </label>
+
+          <button type="submit" class="btn btn--primary btn--block">
+            Envoyer ma demande
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+          </button>
+          <p class="form-legal">Vos données restent chez nous, promis. Pas de newsletter surprise.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="logo logo--light">
+          <span class="logo-mark" aria-hidden="true">
+            <svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="46" fill="#D9A15B"/><circle cx="34" cy="36" r="6" fill="#5A3520"/><circle cx="64" cy="30" r="5" fill="#5A3520"/><circle cx="52" cy="56" r="7" fill="#5A3520"/><circle cx="72" cy="66" r="5" fill="#5A3520"/><circle cx="36" cy="70" r="5" fill="#5A3520"/></svg>
+          </span>
+          <span class="logo-text">Four&nbsp;&amp;&nbsp;Crumble</span>
+        </a>
+        <p>Des cookies pétris main, cuits du jour et livrés tièdes, depuis 2016.</p>
+        <div class="socials">
+          <a href="#" aria-label="Instagram">Instagram</a>
+          <a href="#" aria-label="TikTok">TikTok</a>
+          <a href="#" aria-label="Facebook">Facebook</a>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h4>Boutique</h4>
+        <a href="#carte">La carte</a>
+        <a href="#commander">Commander</a>
+        <a href="#commander">Livraison</a>
+        <a href="#avis">Avis clients</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Maison</h4>
+        <a href="#histoire">Notre histoire</a>
+        <a href="#commander">L’atelier</a>
+        <a href="#commander">Contact</a>
+        <a href="#top">Mentions légales</a>
+      </div>
+
+      <div class="footer-news">
+        <h4>La fournée du vendredi</h4>
+        <p>Une recette, une histoire, un code promo. Tous les vendredis.</p>
+        <form class="news-form" id="newsForm" novalidate>
+          <input type="email" placeholder="Votre e-mail" aria-label="Votre e-mail" required />
+          <button type="submit" aria-label="S’inscrire">→</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <span>© <span id="year">2026</span> Four &amp; Crumble · Fait avec beurre et patience.</span>
+      <span>Paris 11<sup>e</sup> · France</span>
+    </div>
+  </footer>
+
+  <!-- ============ PANIER ============ -->
+  <div class="overlay" id="overlay" hidden></div>
+  <aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-hidden="true">
+    <div class="cart-head">
+      <div>
+        <h3 id="cartTitle">Votre panier</h3>
+        <p class="cart-sub" id="cartSub">0 article</p>
+      </div>
+      <button class="icon-btn" id="closeCart" aria-label="Fermer le panier">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div class="shipping" id="shipping">
+      <p id="shippingText">Livraison offerte dès 25 €</p>
+      <div class="bar"><span id="shippingBar"></span></div>
+    </div>
+
+    <div class="cart-items" id="cartItems"></div>
+
+    <div class="cart-foot" id="cartFoot">
+      <div class="total-row">
+        <span>Total</span>
+        <strong id="cartTotal">0,00 €</strong>
+      </div>
+      <p class="cart-note">Livraison en 24 h à Paris &amp; banlieue. Paiement à la remise.</p>
+      <button class="btn btn--primary btn--block" id="checkoutBtn">Valider ma commande</button>
+    </div>
+
+    <div class="cart-success" id="cartSuccess" hidden>
+      <div class="success-badge" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7"/></svg>
+      </div>
+      <h3>Commande envoyée !</h3>
+      <p>Référence <strong id="orderRef">FC-0000</strong>. Nous vous appelons dans l’heure pour confirmer la fournée.</p>
+      <button class="btn btn--ghost btn--block" id="continueShopping">Continuer mes achats</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
