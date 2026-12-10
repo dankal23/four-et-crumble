@@ -1,8 +1,9 @@
 ---
-description: Commit, push et fusion de la branche courante vers main
+description: Commit, push et fusion de la branche courante vers main, puis bascule sur main
 ---
 
 Tu vas publier le travail en cours : commit, push de la branche courante, puis fusion dans `main`.
+À la fin, tu restes sur `main` (pas de retour sur la branche de travail).
 
 Message de commit souhaité (facultatif) : $ARGUMENTS
 
@@ -28,10 +29,13 @@ Déroule les étapes suivantes, dans l'ordre, en t'arrêtant à la première err
 5. **Fusion dans `main`** — `git checkout main`, puis `git pull --ff-only origin main`,
    puis `git merge --no-ff BRANCHE`.
 
-6. **Push de `main`** — `git push origin main`, puis `git checkout BRANCHE` pour revenir sur la branche de travail.
+6. **Push de `main`** — `git push origin main`. Tu **restes sur `main`** : ne reviens pas
+   sur la branche de travail.
 
 7. **En cas de conflit** à l'étape 5 : annule la fusion (`git merge --abort`), reviens sur `BRANCHE`
-   (`git checkout BRANCHE`) et explique précisément les fichiers en conflit. Ne force rien.
+   (`git checkout BRANCHE`) et explique précisément les fichiers en conflit. `main` reste inchangé.
+   Ne force rien.
 
-8. **Compte rendu final** — affiche : la branche, le hash et le message du commit créé,
-   le résultat des push, et l'état de la fusion dans `main` (`git log --oneline -3 main`).
+8. **Compte rendu final** — affiche : la branche d'origine, la branche finale (`main`), le hash
+   et le message du commit créé, le résultat des push, et l'état de la fusion dans `main`
+   (`git log --oneline -3 main`).
