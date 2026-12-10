@@ -45,6 +45,8 @@
 
   /* ---------- Mise en page de la carte ---------- */
 
+  const PRODUCT_TINTS = ["#FFD8C9", "#FFE9A8", "#CFEBFF", "#FFD6E3", "#DCF2C9", "#FFE1B8"];
+
   const grid = $("#productGrid");
 
   if (grid) {
@@ -53,7 +55,7 @@
       PRODUCTS.map(
         (p, i) => `
         <article class="product reveal">
-          <div class="product-visual" style="--tint: #F1E3CE">
+          <div class="product-visual" style="--tint: ${PRODUCT_TINTS[i % PRODUCT_TINTS.length]}">
             ${p.tag ? `<span class="product-tag">${p.tag}</span>` : ""}
             <img src="${p.image}" alt="${p.alt}" width="1024" height="683"
                  loading="${i < 3 ? "eager" : "lazy"}" decoding="async" />

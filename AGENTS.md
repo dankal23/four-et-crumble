@@ -53,3 +53,17 @@ simulée (le mode démo n'existe que pour les aperçus sans backend).
 - Prévoir les états : paiement réussi, échoué, annulé, en attente, et le retour
   `?payment=success&ref=...`.
 - Le repli démo doit rester explicite dans l'interface (« aucun paiement réel »).
+
+### 4. Direction artistique
+
+Le site assume une esthétique **streetwear gourmand inspirée des cookie shops de
+New York** (référence : Chip City) : crème chaude, orange-corail, jaune beurre, ciel et
+rose, formes très arrondies, contours chocolat, ombres dures « sticker », typographies
+Fredoka (titres), Outfit (texte) et Shrikhand (logo).
+
+- Les tokens de couleur et d'ombre vivent en tête de `styles.css` (`:root`). Toute
+  nouvelle nuance doit passer par un token, pas par une valeur en dur.
+- L'agent **style** (`.opencode/agents/style.md`) porte cette direction : le solliciter
+  pour toute évolution de mise en page, de couleur ou de typographie.
+- L'accessibilité prime sur l'effet : contraste AA, `:focus-visible` visible,
+  `prefers-reduced-motion` respecté, responsive de 380 px au desktop.
